@@ -9,6 +9,6 @@
   },
   "scripts": {
     "test": "node --test",
-    "lint": "node --check src/index.js"
+    "lint": "node --check src/pairing-ui.js"
   }
 }
