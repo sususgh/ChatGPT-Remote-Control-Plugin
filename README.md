@@ -15,7 +15,7 @@ This repository contains the plugin-side adapters and user-facing pairing flows.
 | DSH Desktop adapter | Register computer-control tools in DSH Desktop | Planned |
 | DSH Web adapter | Provide the same device and session workflows in DSH Web | Planned |
 | ChatGPT integration package | Connect ChatGPT to the deployed MCP gateway | Integration contract defined in the main repository; live E2E pending |
-| QR + manual pairing UX | Bidirectional QR handoff and six-digit manual code; UI implementation pending | Specified |
+| QR + manual pairing UI | Reusable camera-scanning and six-digit-code UI module; host/relay wiring pending | Partial |
 | Shared protocol client | Typed requests, authentication handling, timeouts and error mapping | Planned |
 
 ## Security principles
