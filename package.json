@@ -1,0 +1,14 @@
+{
+  "name": "@sususgh/chatgpt-remote-control-plugin",
+  "version": "0.1.0",
+  "private": true,
+  "description": "ChatGPT and DSH plugin adapters for ChatGPT Remote Control",
+  "type": "module",
+  "engines": {
+    "node": ">=22.13.0"
+  },
+  "scripts": {
+    "test": "node --test",
+    "lint": "node --check src/index.js"
+  }
+}
