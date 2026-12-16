@@ -1,8 +1,8 @@
 {
   "name": "@sususgh/chatgpt-remote-control-plugin",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "private": true,
-  "description": "SuSu Phone Controller remote MCP server and DSH integration",
+  "description": "Unified ChatGPT MCP control gateway for authorized Windows computers and Android phones",
   "type": "module",
   "engines": {
     "node": ">=22.13.0"
