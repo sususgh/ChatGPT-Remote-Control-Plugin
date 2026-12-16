@@ -56,12 +56,6 @@ function textResult(data) { return { content: [{ type: "text", text: JSON.string
 
 function buildServer() {
   const server = new McpServer({ name: "SuSu Phone Controller", version: "0.2.0" });
-  server.tool("create_pairing_code", "Create a short-lived six-digit pairing code. Enter it in the SuSu Android app; it expires in five minutes.", {}, async () => {
-    if (!RELAY_ADMIN_SECRET) throw new Error("SUSU_RELAY_ADMIN_SECRET is not configured on the server.");
-    const response = await fetch(RELAY_URL + "/api/pair/create", { method: "POST", headers: { "X-Pairing-Admin": RELAY_ADMIN_SECRET } });
-    if (!response.ok) throw new Error("Relay refused pairing-code creation: HTTP " + response.status);
-    return textResult(await response.json());
-  });
   server.tool("connect_phone", "Connect to the phone after it has entered the six-digit pairing code and started the visible foreground service.", { code: z.string().regex(/^\d{6}$/) }, async ({ code }) => {
     await connectRelay(code);
     return textResult({ connected: true, connectedAt: active.connectedAt });
