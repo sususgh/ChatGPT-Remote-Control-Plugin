@@ -13,7 +13,7 @@ This MCP server exposes Android phone tools and Windows computer tools through o
 ## Pair an Android phone
 
 1. Install and open SuSu Mobile on the real Android phone.
-2. Enable the SuSu Mobile Accessibility Service manually.
+2. Enable its SuSu Mobile Accessibility Service manually.
 3. Tap **生成 PIN 并连接** on the phone. The phone requests and displays its own six-digit PIN, valid for five minutes, and starts its visible foreground service.
 4. In ChatGPT, invoke `connect_phone` and enter the six-digit PIN in the tool's `code` field.
 5. Invoke `phone_status` to verify the controller channel.
@@ -21,12 +21,11 @@ This MCP server exposes Android phone tools and Windows computer tools through o
 
 ## Pair a Windows computer
 
-1. Start the Windows companion agent with its relay credentials.
-2. Invoke `computer_generate_pairing_code` in ChatGPT.
-3. Enter the returned six-digit code in the Windows companion app and approve the pairing locally.
-4. Invoke `computer_pair_device` with that code if required by the pairing flow, then check `computer_pairing_status` and `computer_list_devices`.
-5. Start a session with `computer_start_session`, inspect with `computer_get_screenshot`, and use the mouse/keyboard tools.
-6. Stop the session with `computer_stop_session`; revoke a device with `computer_unpair_device`.
+The Windows relay code supports two pairing directions:
+- `computer_generate_pairing_code` creates a controller-generated code that the Windows agent must redeem through `POST /v1/pairing/redeem-from-desktop`; local Windows approval is still required.
+- `computer_pair_device(code)` redeems a six-digit device-generated code through `POST /v1/pairing/redeem`; the Windows agent must have created that code first.
+
+The current Windows repository documents these API flows, but a packaged companion UI for generating/redeeming the code and approving it locally is not yet complete. Do not treat Windows pairing as ready for a non-technical end user until that UI and a real Windows test are complete.
 
 ## Important UI distinction
 
