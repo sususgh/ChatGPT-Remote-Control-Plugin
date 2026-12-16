@@ -1,14 +1,19 @@
 {
   "name": "@sususgh/chatgpt-remote-control-plugin",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "private": true,
-  "description": "ChatGPT and DSH plugin adapters for ChatGPT Remote Control",
+  "description": "SuSu Phone Controller remote MCP server and DSH integration",
   "type": "module",
-  "engines": {
-    "node": ">=22.13.0"
-  },
+  "engines": { "node": ">=22.13.0" },
   "scripts": {
+    "start": "node src/server.js",
     "test": "node --test",
-    "lint": "node --check src/pairing-ui.js"
+    "lint": "node --check src/server.js && node --check src/pairing-ui.js"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.12.1",
+    "express": "^5.1.0",
+    "ws": "^8.18.2",
+    "zod": "^3.25.0"
   }
 }
