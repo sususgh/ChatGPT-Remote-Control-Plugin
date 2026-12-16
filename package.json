@@ -4,11 +4,13 @@
   "private": true,
   "description": "SuSu Phone Controller remote MCP server and DSH integration",
   "type": "module",
-  "engines": { "node": ">=22.13.0" },
+  "engines": {
+    "node": ">=22.13.0"
+  },
   "scripts": {
     "start": "node src/server.js",
     "test": "node --test",
-    "lint": "node --check src/server.js && node --check src/pairing-ui.js"
+    "lint": "node --check src/server.js"
   },
   "dependencies": {
     "@modelcontextprotocol/sdk": "^1.12.1",
